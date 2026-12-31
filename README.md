@@ -2,7 +2,7 @@
 
 基于 [mili-tts](https://github.com/kevinzhow/mili-tts) 的**本地中文在线配音工具**：打开网页输入文字，选择音色，即可在浏览器里直接合成 24 kHz 语音并导出 WAV。模型与推理全部在浏览器本地完成，文案不上传服务器、无需登录、无需后端。
 
-- 在线体验：部署到 Netlify 后即可访问（见下方「部署」）
+- 在线体验：[https://mili-tts-studio.netlify.app](https://mili-tts-studio.netlify.app/)
 - 版本：v1.0.0
 
 ## 界面预览
