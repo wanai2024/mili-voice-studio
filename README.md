@@ -5,6 +5,16 @@
 - 在线体验：部署到 Netlify 后即可访问（见下方「部署」）
 - 版本：v1.0.0
 
+## 界面预览
+
+**首屏与主操作区**：标题区、四项关键数据、音色演示卡，下方即文案输入区与引擎状态。
+
+![米粒配音台首屏](docs/screenshots/01-hero.png)
+
+**配音工作台**：音色切换、语速 / 音调 / 停顿调节、成片波形与逐句试听，右侧为逐字拼音校对。
+
+![米粒配音台配音工作台](docs/screenshots/02-studio.png)
+
 ## 功能特点
 
 | 能力 | 说明 |
@@ -39,6 +49,7 @@
 ├─ netlify.toml       Netlify 部署配置（静态站点，无需构建）
 ├─ _headers           Netlify 响应头（缓存策略、安全头）
 ├─ LICENSE / NOTICE   上游 Apache-2.0 许可与声明
+├─ docs/screenshots/  README 预览截图
 ```
 
 ## 本地运行
