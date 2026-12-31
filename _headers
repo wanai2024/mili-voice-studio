@@ -1,0 +1,19 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/index.html
+  Cache-Control: no-cache
+
+/worker.js
+  Cache-Control: public, max-age=300
+
+/reading.js
+  Cache-Control: public, max-age=300
+
+/files.json
+  Cache-Control: public, max-age=300
+
+/bin/*
+  Cache-Control: public, max-age=31536000, immutable
