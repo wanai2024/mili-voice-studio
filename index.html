@@ -39,9 +39,9 @@
       "operatingSystem": "支持 WebAssembly 的现代浏览器（Chrome、Edge、Firefox、Safari）",
       "browserRequirements": "需要启用 JavaScript 与 WebAssembly",
       "inLanguage": "zh-CN",
-      "description": "米粒配音台是免费的在线配音工具与文字转语音工具，基于 mili-tts 的 mili-tts 网页版：输入中文即可合成 24 kHz 语音，支持苏晴、陆川、林溪三种音色与语速、音调、停顿调节，可逐句试听并导出 WAV，全部在浏览器本地完成，文案不上传服务器。",
+      "description": "米粒配音台是免费的在线配音工具与文字转语音工具，mili-tts 网页版：输入中文即可合成 24 kHz 语音，支持苏晴、陆川、林溪三种音色与语速、音调、停顿调节，可逐句试听并导出 WAV，全部在浏览器本地完成，文案不上传服务器。",
       "isAccessibleForFree": true,
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
       "featureList": [
         "在线配音工具：输入文字即可在浏览器本地合成语音",
@@ -67,7 +67,7 @@
         {
           "@type": "Question",
           "name": "第一次打开为什么需要等一会儿？",
-          "acceptedAnswer": { "@type": "Answer", "text": "首次使用需要下载约 10.8 MB 的运行时、多音字模型和默认音色；完成后会缓存在浏览器中，之后再打开基本不用重新下载。切换到陆川或林溪时，会各自再加载约 5 MB。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "首次使用需要下载约 10.8 MB 的运行时、多音字模型和你选择的音色；完成后会缓存在浏览器中，之后再打开基本不用重新下载。切换到陆川或林溪时，会各自再加载约 5 MB。" }
         },
         {
           "@type": "Question",
@@ -304,7 +304,7 @@ input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer
 .switch { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; }
 .switch input { accent-color: var(--primary); }
 .pinyin-panel { font-size: 13px; color: var(--text); }
-.py-line { display: flex; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.py-line { display: flex; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--border); content-visibility: auto; contain-intrinsic-size: auto 34px; }
 .py-line:last-child { border-bottom: 0; }
 .py-cell { display: inline-flex; flex-direction: column; align-items: center; width: 32px; flex: none; }
 .py-cell.mark { width: 14px; }
@@ -577,7 +577,7 @@ html { scroll-behavior: smooth; }
         <button class="btn primary" id="speak-btn" type="button" disabled>正在加载模型…</button>
         <button class="btn" id="replay-btn" type="button" disabled>重播</button>
         <button class="btn accent" id="download-btn" type="button" disabled>导出 WAV</button>
-        <span class="status" id="status">正在读取本地模型文件…</span>
+        <span class="status" id="status" role="status" aria-live="polite">正在读取本地模型文件…</span>
       </div>
     </div>
 
@@ -588,7 +588,7 @@ html { scroll-behavior: smooth; }
         <div class="wave-empty" id="wave-empty">合成后可在这里查看波形与播放进度</div>
       </div>
       <div class="player-row">
-        <button class="icon-btn" id="play-btn" type="button" disabled aria-label="播放或暂停">▶</button>
+        <button class="icon-btn" id="play-btn" type="button" disabled aria-label="播放" title="播放">▶</button>
         <span id="time-label">00:00 / 00:00</span>
         <div class="progress"><div id="progress-fill"></div></div>
       </div>
@@ -604,7 +604,7 @@ html { scroll-behavior: smooth; }
       <div class="engine-row"><span>多音字模型</span><b id="stat-yomi">—</b></div>
       <div class="engine-row"><span>SIMD 模式</span><b id="stat-simd">—</b></div>
       <div class="engine-row"><span>采样率</span><b id="stat-rate">—</b></div>
-      <div class="loadbar"><div id="load-fill"></div></div>
+      <div class="loadbar" id="loadbar" role="progressbar" aria-label="模型加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="load-fill"></div></div>
       <div class="hint" id="load-label">正在加载本地运行时与权重…</div>
       <button class="retry-btn" id="retry-btn" type="button" hidden>重试加载</button>
     </div>
@@ -617,10 +617,10 @@ html { scroll-behavior: smooth; }
     <div class="card tips">
       <div class="card-head"><h2>使用提示</h2></div>
       <ul>
-        <li>模型与权重均在本站，运行时不联网；首次加载约 10 MB，浏览器会自动缓存，再次打开免下载。</li>
+        <li>首次加载约 10 MB，浏览器会自动缓存，再次打开免下载；文案草稿也保存在本机，刷新不丢。</li>
+        <li>长文本会边合成边播放，第一句通常不到一秒就能听到；播放中可暂停、继续或点任意一句单独试听。</li>
         <li>支持中英文数字、日期与常见多音字；英文单词可能按字母拼读，建议主要输入中文。</li>
-        <li>长文本会按句合成并连续播放，导出为单个 24 kHz / 16-bit WAV。</li>
-        <li>快捷键：Ctrl / Cmd + Enter 开始或停止。</li>
+        <li>导出为单个 24 kHz / 16-bit 单声道 WAV；快捷键：Ctrl / Cmd + Enter 开始或停止。</li>
       </ul>
     </div>
   </aside>
@@ -719,7 +719,7 @@ html { scroll-behavior: smooth; }
     </li>
     <li class="step">
       <div class="step-top"><span class="step-no">03</span><h3>合成与导出</h3></div>
-      <p>点击「开始配音」，十几秒的语音通常一秒内就能生成；试听满意后点「导出 WAV」，音频就保存到本地了。</p>
+      <p>点击「开始配音」，长文本会边合成边播放，第一句通常不到一秒就能听到；试听满意后点「导出 WAV」，音频就保存到本地了。</p>
     </li>
   </ol>
 </section>
@@ -738,7 +738,7 @@ html { scroll-behavior: smooth; }
       </details>
       <details class="faq-item">
         <summary>第一次打开为什么需要等一会儿？</summary>
-        <p class="faq-a">首次使用需要下载约 10.8 MB 的运行时、多音字模型和默认音色；完成后会缓存在浏览器中，之后再打开基本不用重新下载。切换到陆川或林溪时，会各自再加载约 5 MB。</p>
+        <p class="faq-a">首次使用需要下载约 10.8 MB 的运行时、多音字模型和你选择的音色；完成后会缓存在浏览器中，之后再打开基本不用重新下载。切换到陆川或林溪时，会各自再加载约 5 MB。</p>
       </details>
       <details class="faq-item">
         <summary>合成速度有多快？</summary>
@@ -769,7 +769,7 @@ html { scroll-behavior: smooth; }
         <div class="footer-logo">
           <span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>
           <span>米粒配音台</span>
-          <span class="ver-badge">v1.0.0</span>
+          <span class="ver-badge">v1.1.0</span>
         </div>
         <p>输入中文文案，在浏览器本地合成 24 kHz 语音。三种音色、语速音调可调、逐句试听、一键导出 WAV，文案不上传服务器。</p>
         <div class="footer-badges">
@@ -806,7 +806,7 @@ html { scroll-behavior: smooth; }
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 米粒配音台 · 版本 v1.0.0 · 基于 mili-tts 构建</span>
+      <span>© 2026 米粒配音台 · 版本 v1.1.0 · 基于 mili-tts 构建</span>
       <span>语音合成在浏览器本地完成，文本不上传服务器</span>
     </div>
   </div>
@@ -817,7 +817,7 @@ html { scroll-behavior: smooth; }
 </a>
 
 <script type="module">
-import { cells, loudness, rested, rest, wav } from "./reading.js";
+import { cells, rest, rested, wavHeader, wavPart } from "./reading.js";
 
 const $ = (id) => document.getElementById(id);
 const VOICE_NAMES = { suqing: "苏晴", luchuan: "陆川", linxi: "林溪" };
@@ -827,18 +827,33 @@ const SAMPLES = {
   polyphone: "银行的行长走在行人中间。长按一下按钮，听，那是树叶落下来的声音。",
 };
 
-const worker = new Worker("./worker.js", { type: "module" });
-let sampleRate = 24000, hop = 256, ready = false;
-let audioCtx = null;
-let run = null, lastRender = null, wavBlob = null;
-let runs = 0, voiceIndex = 0;
-let drawHandle = 0, playerState = null;
 const MAX_CHARS = 3000;
-
+const DRAFT_KEY = "mvs-text";
 const pref = (key, fallback) => { try { const v = localStorage.getItem("mvs-" + key); return v === null ? fallback : v; } catch { return fallback; } };
 const savePref = (key, value) => { try { localStorage.setItem("mvs-" + key, String(value)); } catch {} };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-voiceIndex = clamp(Number(pref("voice", 0)) || 0, 0, 2);
+const scheduleSlice = (fn, timeout = 400) => "requestIdleCallback" in window
+  ? { idle: true, id: requestIdleCallback(fn, { timeout }) }
+  : { idle: false, id: setTimeout(fn, 0) };
+const cancelSlice = (handle) => {
+  if (!handle) return;
+  if (handle.idle) cancelIdleCallback(handle.id); else clearTimeout(handle.id);
+};
+
+let sampleRate = 24000, hop = 256, ready = false;
+let audioCtx = null;
+let voiceIndex = clamp(Number(pref("voice", 0)) || 0, 0, 2);
+let runs = 0, run = null, wavBlob = null;
+let worker = null;
+
+function blankRender() {
+  return {
+    parts: [], duration: 0, complete: false, items: [], voice: 0, took: 0, made: 0,
+    peaks: { data: [], sum: 0, count: 0 }, autoPlay: true, started: false,
+  };
+}
+let render = blankRender();
+
 $("speed").value = clamp(Number(pref("speed", 1)) || 1, 0.7, 1.5);
 $("pitch").value = clamp(Number(pref("pitch", 0)) || 0, -6, 6);
 $("pause").value = clamp(Number(pref("pause", 0.1)), 0, 0.6);
@@ -851,10 +866,19 @@ const setStatus = (text, error = false) => {
 };
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+/* ---------- 主题与波形配色缓存 ---------- */
+const waveColors = { active: "#4f46e5", idle: "#cdd5e4" };
+function readWaveColors() {
+  const css = getComputedStyle(document.documentElement);
+  waveColors.active = css.getPropertyValue("--primary").trim() || waveColors.active;
+  waveColors.idle = css.getPropertyValue("--border-strong").trim() || waveColors.idle;
+}
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $("theme-btn").textContent = theme === "dark" ? "切换浅色" : "切换深色";
   try { localStorage.setItem("mvs-theme", theme); } catch {}
+  readWaveColors();
+  drawWave(0);
 }
 setTheme((() => {
   try {
@@ -865,12 +889,28 @@ setTheme((() => {
 })());
 $("theme-btn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
+/* ---------- 波形：峰值按 20ms 分桶增量缓存，逐帧只做绘制 ---------- */
+function appendPeaks(tl, part) {
+  const bucket = Math.max(1, Math.round(sampleRate * 0.02));
+  const st = tl.peaks;
+  for (let i = 0; i < part.length; i++) {
+    const v = part[i];
+    st.sum += v * v;
+    st.count++;
+    if (st.count >= bucket) {
+      st.data.push(Math.sqrt(st.sum / st.count));
+      st.sum = 0;
+      st.count = 0;
+    }
+  }
+}
+
 function resizeWave() {
   const c = $("wave"), rect = c.getBoundingClientRect();
   const dpr = Math.min(devicePixelRatio || 1, 2);
   c.width = Math.max(1, Math.round(rect.width * dpr));
   c.height = Math.max(1, Math.round(rect.height * dpr));
-  drawWave();
+  drawWave(0);
 }
 window.addEventListener("resize", resizeWave);
 
@@ -878,66 +918,76 @@ function drawWave(progress = 0) {
   const c = $("wave"), ctx = c.getContext("2d");
   const w = c.width, h = c.height;
   ctx.clearRect(0, 0, w, h);
-  const parts = lastRender?.audio ?? run?.audio ?? [];
-  if (!parts.length) return;
-  const total = parts.reduce((s, p) => s + p.length, 0);
-  if (!total) return;
+  const peaks = render.peaks.data;
+  if (!peaks.length) return;
   const bars = Math.max(60, Math.floor(w / 6));
-  const sums = new Float32Array(bars), counts = new Uint32Array(bars);
-  const stride = Math.max(1, Math.floor(total / (bars * 60)));
-  let globalAt = 0;
-  for (const part of parts) {
-    for (let i = 0; i < part.length; i += stride) {
-      const b = Math.min(bars - 1, Math.floor(((globalAt + i) / total) * bars));
-      sums[b] += part[i] * part[i];
-      counts[b]++;
-    }
-    globalAt += part.length;
-  }
-  const css = getComputedStyle(document.documentElement);
-  const active = css.getPropertyValue("--primary").trim() || "#4f46e5";
-  const idle = css.getPropertyValue("--border-strong").trim() || "#cdd5e4";
-  const gap = Math.max(1, Math.round(w / bars * 0.28));
+  const gap = Math.max(1, Math.round((w / bars) * 0.28));
   const bw = Math.max(2, Math.round(w / bars) - gap);
+  const n = peaks.length;
   for (let b = 0; b < bars; b++) {
-    const rms = counts[b] ? Math.min(1, Math.sqrt(sums[b] / counts[b]) * 3.4) : 0;
+    const from = Math.min(n - 1, Math.floor((b / bars) * n));
+    const to = Math.max(from + 1, Math.floor(((b + 1) / bars) * n));
+    let sum = 0, count = 0;
+    for (let i = from; i < to && i < n; i++) { sum += peaks[i] * peaks[i]; count++; }
+    const rms = count ? Math.min(1, Math.sqrt(sum / count) * 3.4) : 0;
     const bh = Math.max(3, Math.round(rms * h * 0.76));
     const x = Math.round(b * (w / bars)), y = Math.round((h - bh) / 2);
-    ctx.fillStyle = (b / bars) <= progress ? active : idle;
+    ctx.fillStyle = (b / bars) <= progress ? waveColors.active : waveColors.idle;
     ctx.beginPath();
     ctx.roundRect(x, y, bw, bh, Math.min(3, bw / 2));
     ctx.fill();
   }
   if (progress > 0) {
     const px = Math.round(progress * w);
-    ctx.fillStyle = active;
+    ctx.fillStyle = waveColors.active;
     ctx.fillRect(Math.min(w - 2, px), 0, 2, h);
   }
 }
 
+/* ---------- 拼音与句子列表 ---------- */
+let pinyinJob = null;
+function pinyinLine(item) {
+  const line = document.createElement("div");
+  line.className = "py-line";
+  for (const cell of item.cells) {
+    const box = document.createElement("span");
+    box.className = cell.pinyin.length ? "py-cell" : "py-cell mark";
+    const top = document.createElement("span");
+    top.className = "py-top";
+    top.textContent = cell.pinyin.join(" ");
+    const bottom = document.createElement("span");
+    bottom.className = "py-bottom";
+    bottom.textContent = cell.text;
+    box.append(top, bottom);
+    line.append(box);
+  }
+  return line;
+}
+function stopPinyin() {
+  if (pinyinJob) cancelSlice(pinyinJob.handle);
+  pinyinJob = null;
+}
+function pumpPinyin(job) {
+  if (job !== pinyinJob) return;
+  job.handle = null;
+  const deadline = performance.now() + 6;
+  const frag = document.createDocumentFragment();
+  while (job.index < job.items.length && performance.now() < deadline) {
+    frag.append(pinyinLine(job.items[job.index++]));
+  }
+  job.panel.append(frag);
+  if (job.index < job.items.length) job.handle = scheduleSlice(() => pumpPinyin(job));
+}
 function renderPinyin(items) {
+  stopPinyin();
   const panel = $("pinyin-panel");
   if (!$("show-pinyin").checked) { panel.innerHTML = '<span class="hint">已隐藏拼音，勾选上方开关可重新显示。</span>'; return; }
   panel.innerHTML = "";
-  for (const item of items) {
-    const line = document.createElement("div");
-    line.className = "py-line";
-    for (const cell of item.cells) {
-      const box = document.createElement("span");
-      box.className = cell.pinyin.length ? "py-cell" : "py-cell mark";
-      const top = document.createElement("span");
-      top.className = "py-top";
-      top.textContent = cell.pinyin.join(" ");
-      const bottom = document.createElement("span");
-      bottom.className = "py-bottom";
-      bottom.textContent = cell.text;
-      box.append(top, bottom);
-      line.append(box);
-    }
-    panel.append(line);
-  }
+  if (!items.length) return;
+  pinyinJob = { items, index: 0, panel, handle: null };
+  pumpPinyin(pinyinJob);
 }
-$("show-pinyin").onchange = () => { if (run?.items?.length) renderPinyin(run.items); else if (lastRender?.items?.length) renderPinyin(lastRender.items); };
+$("show-pinyin").onchange = () => { if (render.items.length) renderPinyin(render.items); };
 
 function addSentences(items) {
   const box = $("sentences");
@@ -948,79 +998,257 @@ function addSentences(items) {
     row.className = "sentence-row";
     row.innerHTML = `<span class="sentence-idx">${String(i + 1).padStart(2, "0")}</span><span class="sentence-text"></span><span class="sentence-dur"></span>`;
     row.querySelector(".sentence-text").textContent = item.text || "（停顿）";
-    row.onclick = () => playPart(item.audio);
+    row.onclick = () => playSingle(item);
     item.row = row;
     box.append(row);
   });
 }
 
-function stopPlayback() {
-  for (const s of playerState?.sources ?? []) { try { s.stop(); } catch {} }
-  playerState = null;
-  cancelAnimationFrame(drawHandle);
-  $("play-btn").textContent = "▶";
-}
+/* ---------- 播放器：逐句排队、可暂停/继续、可单句试听 ---------- */
+const player = {
+  mode: "idle",      // idle | playing | paused
+  scope: "full",     // full | single
+  pos: 0,
+  duration: 0,
+  segments: [],
+  nextCtx: 0,
+  scheduledTo: 0,
+  single: null,
+  raf: 0,
+};
 
-function playPart(audio) {
-  if (!audio || !audio.length) return;
-  stopPlayback();
+function audio() {
   audioCtx ??= new AudioContext();
-  audioCtx.resume();
-  const buf = audioCtx.createBuffer(1, audio.length, sampleRate);
-  buf.copyToChannel(audio, 0);
-  const src = audioCtx.createBufferSource();
-  src.buffer = buf;
-  src.connect(audioCtx.destination);
-  const start = audioCtx.currentTime + 0.02;
-  src.start(start);
-  playerState = { sources: [src], start, duration: buf.duration, active: true };
-  animatePlayer();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
 }
 
-function playAll(audioParts, duration) {
-  if (!audioParts?.length) return;
-  stopPlayback();
-  audioCtx ??= new AudioContext();
-  audioCtx.resume();
-  const len = audioParts.reduce((s, p) => s + p.length, 0);
-  const merged = new Float32Array(len);
-  let at = 0;
-  for (const p of audioParts) { merged.set(p, at); at += p.length; }
-  const buf = audioCtx.createBuffer(1, merged.length, sampleRate);
-  buf.copyToChannel(merged, 0);
-  const src = audioCtx.createBufferSource();
-  src.buffer = buf;
-  src.connect(audioCtx.destination);
-  const start = audioCtx.currentTime + 0.03;
-  src.start(start);
-  playerState = { sources: [src], start, duration: buf.duration || duration, active: true };
-  animatePlayer();
+function updatePlayButton() {
+  const btn = $("play-btn");
+  const playing = player.mode === "playing";
+  btn.textContent = playing ? "❚❚" : "▶";
+  btn.setAttribute("aria-label", playing ? "暂停" : player.mode === "paused" ? "继续播放" : "播放");
+  btn.title = btn.getAttribute("aria-label");
 }
 
-function animatePlayer() {
-  const p = playerState;
-  if (!p?.active) return;
-  const elapsed = Math.max(0, audioCtx.currentTime - p.start);
-  const ratio = Math.min(1, elapsed / Math.max(0.001, p.duration));
-  $("progress-fill").style.width = `${ratio * 100}%`;
-  $("time-label").textContent = `${fmt(elapsed)} / ${fmt(p.duration)}`;
-  drawWave(ratio);
-  if (elapsed < p.duration) drawHandle = requestAnimationFrame(animatePlayer);
-  else {
-    p.active = false;
-    $("play-btn").textContent = "▶";
-    $("progress-fill").style.width = "0%";
-    $("time-label").textContent = `${fmt(0)} / ${fmt(p.duration)}`;
-    drawWave(0);
+function playerStop() {
+  for (const seg of player.segments) {
+    try { seg.src.onended = null; seg.src.stop(); } catch {}
+    try { seg.src.disconnect(); } catch {}
   }
+  player.segments = [];
+  if (player.raf) cancelAnimationFrame(player.raf);
+  player.raf = 0;
+}
+
+function scheduleFrom(parts, fromSec, reset = false) {
+  const ctx = audio();
+  if (reset) player.nextCtx = ctx.currentTime + 0.03;
+  let at = 0;
+  for (const part of parts) {
+    const dur = part.length / sampleRate;
+    const start = at, end = at + dur;
+    at = end;
+    if (end <= fromSec) continue;
+    const skip = Math.max(0, fromSec - start);
+    const first = Math.round(skip * sampleRate);
+    if (first >= part.length) continue;
+    const slice = first ? part.subarray(first) : part;
+    const buf = ctx.createBuffer(1, slice.length, sampleRate);
+    buf.copyToChannel(slice, 0);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    const when = Math.max(player.nextCtx, ctx.currentTime + 0.015);
+    src.start(when);
+    player.segments.push({ src, tlStart: start + skip, tlEnd: end, ctxStart: when, ctxEnd: when + buf.duration });
+    player.nextCtx = when + buf.duration;
+  }
+  player.scheduledTo = at;
+}
+
+function currentPos() {
+  const segs = player.segments;
+  if (!segs.length) return player.pos;
+  const now = audioCtx.currentTime;
+  const last = segs[segs.length - 1];
+  if (now <= segs[0].ctxStart) return segs[0].tlStart;
+  if (now >= last.ctxEnd) return last.tlEnd;
+  for (const seg of segs) {
+    if (now < seg.ctxStart) return seg.tlStart;
+    if (now <= seg.ctxEnd) return seg.tlStart + (now - seg.ctxStart);
+  }
+  return last.tlEnd;
+}
+
+function syncPlayerUI(pos, dur) {
+  const ratio = dur > 0 ? Math.min(1, pos / dur) : 0;
+  $("progress-fill").style.width = `${ratio * 100}%`;
+  $("time-label").textContent = `${fmt(pos)} / ${fmt(dur)}`;
+  const waveRatio = player.scope === "single" && render.duration > 0 && player.single
+    ? (player.single.offset + pos) / render.duration
+    : ratio;
+  drawWave(player.mode === "paused" || player.mode === "playing" ? waveRatio : 0);
+}
+
+function playerTick() {
+  player.raf = 0;
+  if (player.mode !== "playing") return;
+  if (player.scope === "full") player.duration = render.duration;
+  const pos = currentPos();
+  player.pos = pos;
+  syncPlayerUI(pos, player.duration);
+  const finished = player.scope === "single" ? true : render.complete;
+  if (finished && pos >= player.duration - 0.004) { endPlayback(); return; }
+  player.raf = requestAnimationFrame(playerTick);
+}
+
+function endPlayback() {
+  playerStop();
+  player.mode = "idle";
+  player.pos = 0;
+  player.single = null;
+  player.scope = "full";
+  updatePlayButton();
+  $("progress-fill").style.width = "0%";
+  $("time-label").textContent = `00:00 / ${fmt(render.duration)}`;
+  drawWave(0);
+}
+
+function startFull(from = 0) {
+  if (!render.parts.length) return;
+  const ctx = audio();
+  playerStop();
+  player.single = null;
+  player.scope = "full";
+  player.duration = render.duration;
+  player.pos = from;
+  player.mode = "playing";
+  scheduleFrom(render.parts, from, true);
+  updatePlayButton();
+  syncPlayerUI(from, player.duration);
+  if (!player.raf) player.raf = requestAnimationFrame(playerTick);
+}
+
+function playSingle(item) {
+  if (!item?.audio?.length) return;
+  const ctx = audio();
+  playerStop();
+  player.single = { audio: item.audio, offset: item.offset ?? 0 };
+  player.scope = "single";
+  player.duration = item.seconds || item.audio.length / sampleRate;
+  player.pos = 0;
+  player.mode = "playing";
+  scheduleFrom([item.audio], 0, true);
+  updatePlayButton();
+  syncPlayerUI(0, player.duration);
+  if (!player.raf) player.raf = requestAnimationFrame(playerTick);
+}
+
+function pausePlayback() {
+  if (player.mode !== "playing") return;
+  if (player.scope === "full") player.duration = render.duration;
+  player.pos = Math.min(currentPos(), player.duration);
+  playerStop();
+  player.mode = "paused";
+  updatePlayButton();
+  syncPlayerUI(player.pos, player.duration);
+}
+
+function resumePlayback() {
+  if (player.mode !== "paused") return;
+  audio();
+  player.mode = "playing";
+  if (player.scope === "single" && player.single) {
+    scheduleFrom([player.single.audio], player.pos, true);
+    player.duration = player.single.audio.length / sampleRate;
+  } else {
+    player.duration = render.duration;
+    scheduleFrom(render.parts, player.pos, true);
+  }
+  updatePlayButton();
+  if (!player.raf) player.raf = requestAnimationFrame(playerTick);
+}
+
+/* ---------- 合成流程 ---------- */
+function stopSynthesis() {
+  if (run) { worker?.postMessage({ type: "stop" }); run = null; }
+  $("speak-btn").textContent = "开始配音";
+  $("speak-btn").classList.remove("stop");
+}
+
+function clearResult() {
+  playerStop();
+  player.mode = "idle";
+  player.pos = 0;
+  player.single = null;
+  player.scope = "full";
+  stopPinyin();
+  stopWavJob();
+  render = blankRender();
+  wavBlob = null;
+  $("download-btn").disabled = true;
+  $("replay-btn").disabled = true;
+  $("play-btn").disabled = true;
+  $("sentences").innerHTML = "";
+  $("pinyin-panel").textContent = "合成后会显示逐字拼音，方便核对多音字与数字读法。";
+  $("metrics").textContent = "";
+  $("progress-fill").style.width = "0%";
+  $("time-label").textContent = "00:00 / 00:00";
+  $("wave-empty").hidden = false;
+  updatePlayButton();
+  drawWave(0);
 }
 
 function finish() {
-  stopPlayback();
-  if (run) worker.postMessage({ type: "stop" });
-  run = null;
-  $("speak-btn").textContent = "开始配音";
-  $("speak-btn").classList.remove("stop");
+  stopSynthesis();
+  clearResult();
+}
+
+function updateMetrics() {
+  $("metrics").textContent = `已生成 ${render.duration.toFixed(1)} 秒语音 · 合成耗时 ${Math.round(render.took)} ms · 约 ${Math.round((render.made * 1000) / Math.max(render.took, 1))}× 实时`;
+}
+
+let wavJob = null;
+function stopWavJob() {
+  if (wavJob?.handle) cancelSlice(wavJob.handle);
+  wavJob = null;
+}
+function pumpWav(job) {
+  if (job !== wavJob || job.render !== render) return;
+  job.handle = null;
+  const deadline = performance.now() + 6;
+  while (job.index < render.parts.length && performance.now() < deadline) {
+    job.offset = wavPart(job.view, render.parts[job.index++], job.offset);
+  }
+  if (job.index >= render.parts.length) {
+    wavBlob = new Blob([job.view], { type: "audio/wav" });
+    wavJob = null;
+  } else {
+    job.handle = scheduleSlice(() => pumpWav(job));
+  }
+}
+function startWavJob() {
+  stopWavJob();
+  if (!render.complete || !render.parts.length) return;
+  const total = render.parts.reduce((sum, part) => sum + part.length, 0);
+  wavJob = { render, view: wavHeader(total, sampleRate), offset: 0, index: 0, handle: null };
+  pumpWav(wavJob);
+}
+function ensureWav() {
+  const job = wavJob;
+  if (job && job.render === render) {
+    stopWavJob();
+    while (job.index < job.render.parts.length) job.offset = wavPart(job.view, job.render.parts[job.index++], job.offset);
+    wavBlob = new Blob([job.view], { type: "audio/wav" });
+  } else if (!wavBlob && render.parts.length) {
+    const total = render.parts.reduce((sum, part) => sum + part.length, 0);
+    const view = wavHeader(total, sampleRate);
+    let offset = 0;
+    for (const part of render.parts) offset = wavPart(view, part, offset);
+    wavBlob = new Blob([view], { type: "audio/wav" });
+  }
+  return wavBlob;
 }
 
 function heard(data) {
@@ -1031,50 +1259,61 @@ function heard(data) {
   if (!run || data.id !== run.id) return;
   if (data.type === "read") {
     if (!data.sentences.length) { setStatus("这段文字里没有可朗读的内容", true); return finish(); }
-    run.items = data.sentences.map((sentence, i) => {
+    render.items = data.sentences.map((sentence, i) => {
       const cs = cells(run.text, sentence);
       return { sentence, cells: cs, text: cs.map((c) => c.text).join(""), gap: rest(run.text, sentence, data.sentences[i + 1]) };
     });
-    addSentences(run.items);
-    renderPinyin(run.items);
+    addSentences(render.items);
+    renderPinyin(render.items);
     $("wave-empty").hidden = true;
   } else if (data.type === "audio") {
-    const item = run.items[data.index];
-    const extra = item ? item.gap + run.pause : run.pause;
-    const audio = rested(data.audio, extra, sampleRate, hop);
-    if (item) { item.audio = audio; item.seconds = audio.length / sampleRate; }
-    run.audio.push(audio);
-    run.took += data.took;
-    run.made += data.audio.length / sampleRate;
+    const item = render.items[data.index];
+    const extra = (item?.gap ?? 0) + run.pause;
+    const audioPart = rested(data.audio, extra, sampleRate, hop);
+    const offset = render.duration;
+    if (item) {
+      item.audio = audioPart;
+      item.seconds = audioPart.length / sampleRate;
+      item.offset = offset;
+    }
+    render.parts.push(audioPart);
+    render.duration += audioPart.length / sampleRate;
+    render.took += data.took;
+    render.made += data.audio.length / sampleRate;
+    appendPeaks(render, audioPart);
     if (item?.row) {
       item.row.querySelector(".sentence-dur").textContent = `${item.seconds.toFixed(1)}s`;
       item.row.classList.add("active");
     }
-    drawWave(0);
-    const seconds = run.audio.reduce((s, p) => s + p.length, 0) / sampleRate;
-    $("metrics").textContent = `已生成 ${seconds.toFixed(1)} 秒语音 · 合成耗时 ${Math.round(run.took)} ms · 约 ${Math.round((run.made * 1000) / Math.max(run.took, 1))}× 实时`;
-    setStatus("正在合成…");
-  } else if (data.type === "done") {
-    run.complete = true;
-    const totalSec = run.audio.reduce((s, p) => s + p.length, 0) / sampleRate;
-    lastRender = { audio: [...run.audio], items: run.items, duration: totalSec, voice: VOICE_NAMES[Object.keys(VOICE_NAMES)[run.voice]] ?? "voice" };
-    wavBlob = wav(lastRender.audio, sampleRate);
-    $("download-btn").disabled = false;
-    $("replay-btn").disabled = false;
+    updateMetrics();
     $("play-btn").disabled = false;
-    $("time-label").textContent = `00:00 / ${fmt(totalSec)}`;
-    setStatus(`合成完成 · ${totalSec.toFixed(1)} 秒 · 实时 ${Math.round((run.made * 1000) / Math.max(run.took, 1))}×`);
+    $("replay-btn").disabled = false;
+    if (player.mode === "playing" && player.scope === "full") scheduleFrom(render.parts, player.scheduledTo);
+    if (!render.started) {
+      render.started = true;
+      if (render.autoPlay && player.mode === "idle") startFull(0);
+    }
+    setStatus(`正在合成 ${render.parts.length}/${render.items.length} 句…`);
+  } else if (data.type === "done") {
+    render.complete = true;
     run = null;
     $("speak-btn").textContent = "开始配音";
     $("speak-btn").classList.remove("stop");
-    playAll(lastRender.audio, totalSec);
+    $("download-btn").disabled = false;
+    $("replay-btn").disabled = false;
+    $("play-btn").disabled = false;
+    if (player.mode === "paused") syncPlayerUI(player.pos, render.duration);
+    else if (player.mode === "idle") $("time-label").textContent = `00:00 / ${fmt(render.duration)}`;
+    setStatus(`合成完成 · ${render.duration.toFixed(1)} 秒 · 实时 ${Math.round((render.made * 1000) / Math.max(render.took, 1))}×`);
+    startWavJob();
   }
 }
 
-worker.onmessage = ({ data }) => {
+function onWorkerMessage({ data }) {
   if (data.type === "progress") {
     const pct = Math.round(data.done * 100);
     $("load-fill").style.width = `${pct}%`;
+    $("loadbar").setAttribute("aria-valuenow", String(pct));
     const mb = (n) => (n / 1048576).toFixed(1);
     const detail = data.doneBytes ? `${mb(data.doneBytes)} / ${mb(data.totalBytes)} MB · ` : "";
     $("load-label").textContent = pct >= 100 ? "正在初始化 WebAssembly…" : `正在加载本地运行时与权重 ${detail}${pct}%`;
@@ -1085,6 +1324,7 @@ worker.onmessage = ({ data }) => {
     $("engine-badge").textContent = "就绪";
     $("retry-btn").hidden = true;
     $("load-fill").style.width = "100%";
+    $("loadbar").setAttribute("aria-valuenow", "100");
     $("load-label").textContent = "模型已就绪，已缓存到本地，再次打开无需重新下载";
     $("stat-yomi").textContent = `${(data.yomiBytes / 1048576).toFixed(2)} MiB (Q4_1)`;
     $("stat-simd").textContent = data.simd === "relaxed" ? "relaxed SIMD" : "标准 SIMD";
@@ -1095,22 +1335,52 @@ worker.onmessage = ({ data }) => {
     $("speak-btn").textContent = "开始配音";
     setStatus("模型就绪，可以开始配音");
   } else if (data.type === "error") {
-    if (data.id && data.id !== run?.id) return;
-    setStatus(data.id ? `合成失败：${data.message}` : `模型加载失败：${data.message}`, true);
+    if (data.id) {
+      if (data.id !== run?.id) return;
+      finish();
+      setStatus(`合成失败：${data.message}`, true);
+      return;
+    }
+    setStatus(`模型加载失败：${data.message}`, true);
     $("load-label").textContent = "加载失败，请检查网络后重试";
     if (!ready) { $("retry-btn").hidden = false; $("speak-btn").textContent = "加载失败"; $("speak-btn").disabled = true; }
     else finish();
   } else {
     heard(data);
   }
+}
+
+function boot() {
+  if (worker) { worker.terminate(); worker = null; }
+  worker = new Worker("./worker.js", { type: "module" });
+  worker.onmessage = onWorkerMessage;
+  worker.onerror = (e) => {
+    setStatus("引擎启动失败，请点击「重试加载」", true);
+    $("load-label").textContent = "Worker 启动失败，可点击下方重试";
+    $("retry-btn").hidden = false;
+    console.error(e);
+  };
+  worker.postMessage({ type: "init", voice: voiceIndex });
+}
+boot();
+
+$("retry-btn").onclick = () => {
+  $("retry-btn").hidden = true;
+  ready = false;
+  $("engine-badge").textContent = "加载中";
+  $("load-fill").style.width = "0%";
+  $("loadbar").setAttribute("aria-valuenow", "0");
+  $("load-label").textContent = "正在重新加载本地运行时与权重…";
+  $("stat-yomi").textContent = "—";
+  $("stat-simd").textContent = "—";
+  $("stat-rate").textContent = "—";
+  $("voice-hint").textContent = "正在准备音色…";
+  document.querySelectorAll(".voice-card").forEach((b) => { b.disabled = true; });
+  $("speak-btn").disabled = true;
+  $("speak-btn").textContent = "正在加载模型…";
+  setStatus("正在重新加载模型…");
+  boot();
 };
-worker.onerror = (e) => {
-  setStatus("引擎启动失败，请刷新页面重试", true);
-  $("load-label").textContent = "Worker 启动失败";
-  $("retry-btn").hidden = false;
-  console.error(e);
-};
-$("retry-btn").onclick = () => location.reload();
 $("hero-start").addEventListener("click", () => setTimeout(() => $("text").focus({ preventScroll: true }), 60));
 
 const toTop = $("to-top");
@@ -1125,53 +1395,56 @@ toTop.addEventListener("click", (e) => {
 
 function start() {
   if (!ready) return;
-  if (run) return finish();
+  if (run) { finish(); setStatus("已停止合成"); return; }
   const text = $("text").value.trim();
   if (!text) { $("text").focus(); setStatus("请先输入要配音的文本", true); return; }
   if (text.length > MAX_CHARS) { setStatus(`单次最多 ${MAX_CHARS} 字，请分段配音`, true); $("text").focus(); return; }
-  audioCtx ??= new AudioContext();
-  audioCtx.resume();
+  audio();
   const id = ++runs;
-  run = {
-    id, text, voice: voiceIndex,
-    speed: Number($("speed").value),
-    pitch: (Number($("pitch").value) * Math.LN2) / 12,
-    pause: Number($("pause").value),
-    items: [], audio: [], sources: [], took: 0, made: 0, end: 0, complete: false,
-  };
-  lastRender = null; wavBlob = null;
-  $("sentences").innerHTML = "";
-  $("metrics").textContent = "";
-  $("download-btn").disabled = true;
-  $("replay-btn").disabled = true;
-  $("play-btn").disabled = true;
+  clearResult();
+  run = { id, text, pause: Number($("pause").value) };
+  render.voice = voiceIndex;
   $("speak-btn").textContent = "停止";
   $("speak-btn").classList.add("stop");
   setStatus("正在准备…");
-  worker.postMessage({ type: "speak", id, text, voice: voiceIndex, speed: run.speed, pitch: run.pitch });
+  worker.postMessage({
+    type: "speak", id, text, voice: voiceIndex,
+    speed: Number($("speed").value),
+    pitch: (Number($("pitch").value) * Math.LN2) / 12,
+  });
 }
 
 $("speak-btn").onclick = start;
-$("replay-btn").onclick = () => { if (lastRender) playAll(lastRender.audio, lastRender.duration); };
+$("replay-btn").onclick = () => { if (render.parts.length) startFull(0); };
 $("play-btn").onclick = () => {
-  if (!lastRender) return;
-  if (playerState?.active) {
-    stopPlayback();
-    $("time-label").textContent = `00:00 / ${fmt(lastRender.duration)}`;
-    $("progress-fill").style.width = "0%";
-    drawWave(0);
-  } else playAll(lastRender.audio, lastRender.duration);
+  if (player.mode === "playing") pausePlayback();
+  else if (player.mode === "paused") resumePlayback();
+  else if (render.parts.length) startFull(0);
 };
 $("download-btn").onclick = () => {
-  if (!wavBlob) return;
-  const url = URL.createObjectURL(wavBlob);
+  const blob = ensureWav();
+  if (!blob) return;
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const voice = VOICE_NAMES[Object.keys(VOICE_NAMES)[voiceIndex]] ?? "voice";
+  const voice = VOICE_NAMES[Object.keys(VOICE_NAMES)[render.voice]] ?? "voice";
   a.href = url;
   a.download = `配音_${voice}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.wav`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
+
+/* ---------- 文案输入、草稿与偏好 ---------- */
+let draftTimer = 0;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    try {
+      const value = $("text").value;
+      if (value.trim()) localStorage.setItem(DRAFT_KEY, value);
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+  }, 300);
+}
 const updateCount = () => {
   const n = $("text").value.trim().length;
   $("char-count").textContent = n > MAX_CHARS
@@ -1179,25 +1452,29 @@ const updateCount = () => {
     : `${n} 字 · 约 ${Math.max(1, Math.round(n / 4.5))} 秒`;
   $("char-count").style.color = n > MAX_CHARS ? "var(--danger)" : "";
 };
-$("text").oninput = updateCount;
+$("text").addEventListener("input", () => { updateCount(); saveDraft(); });
+const draft = (() => { try { return localStorage.getItem(DRAFT_KEY); } catch { return null; } })();
+if (draft && draft.trim()) $("text").value = draft;
 $("text").value = $("text").value.trim();
 updateCount();
-$("clear-btn").onclick = () => { $("text").value = ""; updateCount(); $("text").focus(); };
-const clearResult = () => {
-  stopPlayback();
-  lastRender = null; wavBlob = null;
-  $("download-btn").disabled = true;
-  $("replay-btn").disabled = true;
-  $("play-btn").disabled = true;
-  $("sentences").innerHTML = "";
-  $("pinyin-panel").textContent = "合成后会显示逐字拼音，方便核对多音字与数字读法。";
-  $("metrics").textContent = "";
-  $("time-label").textContent = "00:00 / 00:00";
-  $("progress-fill").style.width = "0%";
-  $("wave-empty").hidden = false;
-  drawWave(0);
+$("clear-btn").onclick = () => {
+  $("text").value = "";
+  updateCount();
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+  $("text").focus();
 };
+
 document.querySelectorAll(".voice-card").forEach((btn) => {
+  let warmTimer = 0;
+  const warm = () => {
+    if (!ready || navigator.connection?.saveData) return;
+    const index = Number(btn.dataset.index);
+    if (index === voiceIndex) return;
+    clearTimeout(warmTimer);
+    warmTimer = setTimeout(() => worker?.postMessage({ type: "warm", voice: index }), 180);
+  };
+  btn.addEventListener("pointerenter", warm);
+  btn.addEventListener("focus", warm);
   btn.onclick = () => {
     const index = Number(btn.dataset.index);
     if (index === voiceIndex) return;
@@ -1213,6 +1490,7 @@ for (const chip of document.querySelectorAll(".sample-chip")) {
   chip.onclick = () => {
     $("text").value = SAMPLES[chip.dataset.sample];
     updateCount();
+    saveDraft();
     if (run) finish();
     start();
   };
@@ -1233,6 +1511,7 @@ for (const [id, print] of [
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); start(); }
 });
+updatePlayButton();
 resizeWave();
 </script>
 </body>

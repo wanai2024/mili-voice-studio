@@ -58,15 +58,30 @@ export function loudness(audio, size) {
   return out;
 }
 
-export function wav(parts, sampleRate) {
-  const length = parts.reduce((sum, part) => sum + part.length, 0);
+export function wavHeader(length, sampleRate) {
   const view = new DataView(new ArrayBuffer(44 + length * 2));
   const ascii = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
   ascii(0, "RIFF"); view.setUint32(4, 36 + length * 2, true); ascii(8, "WAVEfmt ");
   view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
   view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
   ascii(36, "data"); view.setUint32(40, length * 2, true);
-  let at = 44;
-  for (const part of parts) for (const v of part) { view.setInt16(at, Math.max(-1, Math.min(1, v)) * 32767, true); at += 2; }
+  return view;
+}
+
+// Writes one float chunk as 16-bit PCM starting at sample `offset`; returns the next offset.
+export function wavPart(view, part, offset) {
+  let at = 44 + offset * 2;
+  for (let i = 0; i < part.length; i++) {
+    view.setInt16(at, Math.max(-1, Math.min(1, part[i])) * 32767, true);
+    at += 2;
+  }
+  return offset + part.length;
+}
+
+export function wav(parts, sampleRate) {
+  const length = parts.reduce((sum, part) => sum + part.length, 0);
+  const view = wavHeader(length, sampleRate);
+  let at = 0;
+  for (const part of parts) at = wavPart(view, part, at);
   return new Blob([view], { type: "audio/wav" });
 }
