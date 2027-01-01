@@ -3,13 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="米粒配音台是基于 mili-tts 的本地中文配音工具：输入文本即可生成 24 kHz 语音，支持苏晴、陆川、林溪三种音色与语速、音调、停顿调节，可逐句试听并导出 WAV，全部在浏览器本地完成，文案不上传。">
+<title>米粒配音台-免费在线配音工具-文字转语音工具-mili-tts 网页版</title>
+<meta name="description" content="米粒配音台是免费的在线配音工具与文字转语音工具，mili-tts 网页版：支持中文文字转语音、三种音色、语速音调调节、逐句试听与 WAV 导出，浏览器本地合成，文案不上传。">
+<meta name="keywords" content="在线配音工具,文字转语音工具,中文文字转语音,mili-tts,mili-tts 网页版,免费配音工具,免费文字转语音,语音合成,WAV 导出">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4f46e5">
-<meta property="og:title" content="米粒配音台 · 本地中文在线配音">
-<meta property="og:description" content="把文字变成有温度的声音：三种音色、语速音调可调、逐句试听、一键导出 WAV，全程在浏览器本地合成，文案不上传。">
+<meta property="og:site_name" content="米粒配音台">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:type" content="website">
+<meta property="og:title" content="米粒配音台-免费在线配音工具-文字转语音工具-mili-tts 网页版">
+<meta property="og:description" content="免费在线配音工具与中文文字转语音工具，mili-tts 网页版：三种音色、语速音调可调、逐句试听、一键导出 WAV，全程浏览器本地合成，文案不上传。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="米粒配音台-免费在线配音工具-文字转语音工具">
+<meta name="twitter:description" content="在线配音工具 + 中文文字转语音，mili-tts 网页版：三种音色、语速音调可调、导出 WAV，浏览器本地合成。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cg stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 14v4M12 9v14M17 5v22M22 10v12M27 14v4'/%3E%3C/g%3E%3C/svg%3E">
-<title>米粒配音台 · 本地中文在线配音</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "#webapp",
+      "name": "米粒配音台",
+      "alternateName": ["mili-tts 网页版", "米粒在线配音工具"],
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "支持 WebAssembly 的现代浏览器（Chrome、Edge、Firefox、Safari）",
+      "browserRequirements": "需要启用 JavaScript 与 WebAssembly",
+      "inLanguage": "zh-CN",
+      "description": "米粒配音台是免费的在线配音工具与文字转语音工具，基于 mili-tts 的 mili-tts 网页版：输入中文即可合成 24 kHz 语音，支持苏晴、陆川、林溪三种音色与语速、音调、停顿调节，可逐句试听并导出 WAV，全部在浏览器本地完成，文案不上传服务器。",
+      "isAccessibleForFree": true,
+      "softwareVersion": "1.0.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "featureList": [
+        "在线配音工具：输入文字即可在浏览器本地合成语音",
+        "文字转语音工具：支持中文文字转语音，输出 24 kHz 语音",
+        "三种音色：苏晴（女）、陆川（男）、林溪（女）",
+        "语速 0.7–1.5 倍、音调 ±6 半音、句间停顿可调",
+        "逐句试听与逐字拼音校对，导出标准 WAV 文件",
+        "完全本地合成，文案不上传服务器，无需注册"
+      ],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isBasedOn": "https://github.com/kevinzhow/mili-tts",
+      "author": { "@type": "Person", "name": "wanai2024", "url": "https://github.com/wanai2024" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我的文案会被上传或保存吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。运行时、模型和音色都随网页加载，配音过程全部在你自己的浏览器里完成，文案不会发送到任何服务器；关闭页面后也不会被保留。" }
+        },
+        {
+          "@type": "Question",
+          "name": "第一次打开为什么需要等一会儿？",
+          "acceptedAnswer": { "@type": "Answer", "text": "首次使用需要下载约 10.8 MB 的运行时、多音字模型和默认音色；完成后会缓存在浏览器中，之后再打开基本不用重新下载。切换到陆川或林溪时，会各自再加载约 5 MB。" }
+        },
+        {
+          "@type": "Question",
+          "name": "合成速度有多快？",
+          "acceptedAnswer": { "@type": "Answer", "text": "本机桌面浏览器实测约 28–36 倍实时：一段 12 秒左右的语音不到 1 秒就能生成。实际速度取决于设备性能与所选音色，手机端可能会慢一些。" }
+        },
+        {
+          "@type": "Question",
+          "name": "导出的 WAV 能直接放进剪辑软件吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。导出的是 24 kHz / 16-bit 单声道 WAV，剪映、Premiere、Final Cut Pro 等常见剪辑软件都能直接导入，文件名会自动带上音色与时间。" }
+        },
+        {
+          "@type": "Question",
+          "name": "遇到多音字或英文读不准怎么办？",
+          "acceptedAnswer": { "@type": "Answer", "text": "合成后看右侧「读法校对」里的逐字拼音；读错时可以把词换成同义说法、把英文改写为中文音译，或拆成短句重新合成。目前英文单词偏向按字母逐个拼读，建议正文以中文为主。" }
+        },
+        {
+          "@type": "Question",
+          "name": "可以免费使用或商用吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "页面使用免费。底层 mili-tts 的代码、模型与音色以 Apache-2.0 许可发布，再分发时请保留 LICENSE 与 NOTICE；具体音色的公开商用与再分发，建议先查阅上游项目说明。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root {
   --bg: #f5f7fb;
@@ -428,9 +503,9 @@ html { scroll-behavior: smooth; }
 <div class="hero-band">
   <section class="hero" aria-label="产品介绍">
     <div class="hero-copy">
-      <span class="hero-eyebrow">本地中文配音 · 打开即用</span>
+      <span class="hero-eyebrow">免费在线配音工具 · 中文文字转语音</span>
       <h1>把文字，变成<em>有温度的声音</em></h1>
-      <p class="hero-lead">输入一段中文文案，选一个喜欢的音色，几秒内就能在浏览器里生成自然流畅的语音。模型随网页加载、合成不离开本机——你的文案不会被上传到任何服务器。</p>
+      <p class="hero-lead">输入一段中文文案，选一个喜欢的音色，几秒内就能在浏览器里完成中文文字转语音。模型随网页加载、合成不离开本机——你的文案不会被上传到任何服务器。</p>
       <div class="hero-actions">
         <a class="btn primary" id="hero-start" href="#studio">开始配音</a>
         <a class="btn" href="#features">了解能力</a>
